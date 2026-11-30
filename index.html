@@ -143,7 +143,7 @@
   <span class="contact-pop" id="contact-pop">
     <a href="#" id="contact-toggle">Contact</a>
     <span class="pop-bubble">
-      <a href="mailto:danarosey@gmail.com">danarosey@gmail.com</a>
+              <a href="mailto:danarosey@gmail.com" id="pop-email">danarosey@gmail.com</a>
     </span>
   </span>
 </nav>
@@ -251,6 +251,17 @@
       a.setAttribute('target', '_blank');
       a.setAttribute('rel', 'noopener');
     });
+
+    // Contact bubble email: copy address
+    var popEmail = document.getElementById('pop-email');
+    if (popEmail) {
+      popEmail.addEventListener('click', function (e) {
+        e.preventDefault();
+        navigator.clipboard.writeText('danarosey@gmail.com');
+        popEmail.textContent = 'Copied!';
+        setTimeout(function () { popEmail.textContent = 'danarosey@gmail.com'; }, 1500);
+      });
+    }
     
   })();
 </script>
